@@ -1,0 +1,24 @@
+# fly.toml app configuration file generated for lastbitebackend on 2026-12-11T11:21:21+05:30
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'lastbitebackend'
+primary_region = 'sin'
+
+[build]
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  memory = '1gb'
+  cpus = 1
+
+[mounts]
+  source = "lastbite_data"
+  destination = "/data"
